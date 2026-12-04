@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كَنَف | نموذج تجريبي</title>
+<meta name="description" content="كَنَف: البنية التحتية للحماية المدمجة. نموذج تجريبي تفاعلي يربط منصات التذاكر بشركات التأمين.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- شريط الدور: يوضح للمستخدم أين هو في كل لحظة -->
+<header class="rolebar" id="rolebar" hidden>
+  <button class="rb-brand" id="homeBtn" aria-label="العودة للبداية">
+    <img src="assets/logo.svg" alt="" width="58" height="26"><span>كَنَف</span>
+  </button>
+  <div class="rb-role" id="roleChip"><span class="rb-dot"></span><span id="roleText"></span></div>
+  <div class="rb-step"><span id="stepText"></span><div class="rb-bar"><i id="stepBar"></i></div></div>
+</header>
+
+<main id="app">
+
+  <!-- 0. البداية -->
+  <section class="screen landing" data-step="0">
+    <div class="ld-wrap">
+      <img class="ld-logo" src="assets/logo-light.svg" alt="شعار كَنَف">
+      <h1>كَنَف</h1>
+      <p class="ld-tag">البنية التحتية للحماية المدمجة</p>
+      <p class="ld-one">كَنَف تضيف الحماية لأي منصة تذاكر بسطر كود، ويُعوَّض الزائر خلال ساعات.</p>
+      <div class="ld-flow" aria-label="مخطط: منصة التذاكر وكنف وشركة التأمين">
+        <div class="lf-node"><b>منصة التذاكر</b><small>تعرض الحماية عند الدفع</small></div>
+        <div class="lf-arrow" aria-hidden="true"></div>
+        <div class="lf-node mid"><b>كَنَف</b><small>تربط وتدير المطالبات</small></div>
+        <div class="lf-arrow" aria-hidden="true"></div>
+        <div class="lf-node"><b>شركة التأمين</b><small>مرخّصة وتتحمّل الخطر</small></div>
+      </div>
+      <button class="btn btn-mint btn-lg" data-go="1">ابدأ التجربة</button>
+      <p class="ld-note">تجربة من 6 خطوات، دقيقتان تقريبًا. البيانات والأسعار توضيحية.</p>
+    </div>
+  </section>
+
+  <!-- 1. المنصة تتكامل مع كنف -->
+  <section class="screen console" data-step="1">
+    <aside class="cs-side">
+      <div class="cs-brand"><img src="assets/logo-light.svg" alt="" width="64"><div><b>كَنَف</b><small>بوابة المنصات</small></div></div>
+      <div class="cs-org"><span class="org-av">م</span><div><b>مَوسم</b><small>منصة تذاكر وفعاليات</small></div></div>
+      <nav class="cs-nav">
+        <a class="on">الربط والـ API</a><a>شركات التأمين</a><a>الوثائق</a><a>المطالبات</a>
+      </nav>
+    </aside>
+    <div class="cs-main">
+      <div class="cs-head"><h2>اربط منصتك بكَنَف</h2><p>خطوة واحدة، بدون ترخيص ولا فريق مطالبات.</p></div>
+      <div class="card">
+        <h3>مفتاح الربط</h3>
+        <div class="key"><code id="apiKey">kn_live_8f2a…c91d</code><button class="btn btn-ghost sm" id="copyKey">نسخ</button></div>
+      </div>
+      <div class="card">
+        <h3>أضف السطرين إلى صفحة الدفع</h3>
+<pre class="code" dir="ltr"><span class="c1">&lt;script src="https://cdn.kanaf.sa/widget.js"&gt;&lt;/script&gt;</span>
+<span class="c2">&lt;kanaf-protect key="kn_live_8f2a…" price="700" event="EXPO-2026"&gt;&lt;/kanaf-protect&gt;</span></pre>
+        <div class="status" id="connStatus"><span class="spin"></span>جارٍ التحقق من الربط…</div>
+      </div>
+      <div class="cs-actions"><button class="btn btn-dark" data-go="2" id="toInsurers" disabled>التالي: اختر شركات التأمين</button></div>
+    </div>
+  </section>
+
+  <!-- 2. المنصة تختار شركات التأمين -->
+  <section class="screen console" data-step="2">
+    <aside class="cs-side">
+      <div class="cs-brand"><img src="assets/logo-light.svg" alt="" width="64"><div><b>كَنَف</b><small>بوابة المنصات</small></div></div>
+      <div class="cs-org"><span class="org-av">م</span><div><b>مَوسم</b><small>منصة تذاكر وفعاليات</small></div></div>
+      <nav class="cs-nav">
+        <a>الربط والـ API</a><a class="on">شركات التأمين</a><a>الوثائق</a><a>المطالبات</a>
+      </nav>
+    </aside>
+    <div class="cs-main">
+      <div class="cs-head"><h2>اختر شركات التأمين</h2><p>فعّل الشركات اللي تبيها، وكَنَف توجّه كل حجز لأفضل عرض.</p></div>
+      <div class="ins-grid">
+        <div class="ins on" data-ins="medgulf">
+          <div class="ins-top"><div class="ins-logo"><img src="assets/medgulf.png" alt="شعار ميدغلف"></div>
+            <div class="ins-name"><b>ميدغلف</b><small>شركة تأمين مرخّصة</small></div>
+            <button class="tgl" role="switch" aria-checked="true" aria-label="تفعيل ميدغلف"></button></div>
+          <div class="ins-stats"><div><small>سعر الحماية</small><b>3%</b></div><div><small>مدة الصرف</small><b>4 ساعات</b></div></div>
+        </div>
+        <div class="ins" data-ins="b">
+          <div class="ins-top"><div class="ins-logo letter">ب</div>
+            <div class="ins-name"><b>شركة تأمين «ب»</b><small>شركة تأمين مرخّصة</small></div>
+            <button class="tgl" role="switch" aria-checked="false" aria-label="تفعيل شركة تأمين ب"></button></div>
+          <div class="ins-stats"><div><small>سعر الحماية</small><b>3.4%</b></div><div><small>مدة الصرف</small><b>24 ساعة</b></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>قاعدة التوجيه</h3>
+        <div class="rules">
+          <label class="rule"><input type="radio" name="rule" value="price" checked><span><b>أفضل سعر للزائر</b><small>أقل سعر بين الشركات المفعّلة</small></span></label>
+          <label class="rule"><input type="radio" name="rule" value="speed"><span><b>أسرع تعويض</b><small>الشركة الأقصر في مدة الصرف</small></span></label>
+        </div>
+      </div>
+      <div class="cs-actions"><p class="hint" id="insHint">فعّل شركة واحدة على الأقل.</p><button class="btn btn-dark" data-go="3" id="toCheckout">التالي: شوف صفحة الدفع كزائر</button></div>
+    </div>
+  </section>
+
+  <!-- 3. الزائر يضيف الحماية عند الدفع -->
+  <section class="screen shop" data-step="3">
+    <div class="shop-wrap">
+      <div class="shop-bar"><span class="mw-logo">مَوسم</span><span class="shop-secure">دفع آمن</span></div>
+      <div class="shop-grid">
+        <div class="shop-col">
+          <div class="evt">
+            <div class="evt-img" aria-hidden="true"></div>
+            <div><small>معرض · الرياض</small><b>معرض التقنية 2026</b><span>الخميس 14 يناير · 7:00 م</span></div>
+          </div>
+          <div class="kp" id="kp">
+            <div class="kp-head"><b>احمِ حجزك</b><span>إذا تعذّر حضورك لمرض أو ظرف طارئ، ترجع لك قيمة التذكرة.</span></div>
+            <label class="tier sel"><input type="radio" name="tier" value="basic" checked><span class="t-name"><b>محمي</b><small>مرض، إصابة، أو ظرف طارئ موثّق</small></span><span class="t-price" id="tierPrice">+21 ر.س</span></label>
+            <label class="tier"><input type="radio" name="tier" value="none"><span class="t-name"><b>بدون حماية</b><small>أتحمّل الخسارة بنفسي</small></span><span class="t-price"></span></label>
+            <div class="kp-foot">مدعوم من <b>كَنَف</b> · الوثيقة من <b id="insName">ميدغلف</b></div>
+          </div>
+        </div>
+        <div class="shop-col">
+          <div class="sum">
+            <h3>ملخص الطلب</h3>
+            <div class="sum-row"><span>تذكرة دخول × 1</span><b>700 ر.س</b></div>
+            <div class="sum-row" id="protRow"><span>حماية الحجز</span><b>21 ر.س</b></div>
+            <div class="sum-row total"><span>الإجمالي</span><b id="total">721 ر.س</b></div>
+            <button class="btn btn-pink btn-lg w100" id="payBtn">ادفع 721 ر.س</button>
+            <p class="fine">بيانات توضيحية. لا يتم أي دفع فعلي.</p>
+          </div>
+        </div>
+      </div>
+      <div class="paid" id="paid" hidden>
+        <div class="paid-ic">✓</div>
+        <h3>تم الحجز</h3>
+        <p id="paidText">تذكرتك جاهزة، وحجزك محمي. رقم الوثيقة <b id="policyNo"></b></p>
+        <button class="btn btn-dark" data-go="4">التالي: وش صار في لوحة المنصة؟</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. لوحة المنصة: الوثيقة ظهرت -->
+  <section class="screen console" data-step="4">
+    <aside class="cs-side">
+      <div class="cs-brand"><img src="assets/logo-light.svg" alt="" width="64"><div><b>كَنَف</b><small>بوابة المنصات</small></div></div>
+      <div class="cs-org"><span class="org-av">م</span><div><b>مَوسم</b><small>منصة تذاكر وفعاليات</small></div></div>
+      <nav class="cs-nav">
+        <a>الربط والـ API</a><a>شركات التأمين</a><a class="on">الوثائق</a><a>المطالبات</a>
+      </nav>
+    </aside>
+    <div class="cs-main">
+      <div class="cs-head"><h2>الوثائق</h2><p>كل حجز محمي يظهر هنا لحظة الدفع.</p></div>
+      <div class="kpis">
+        <div class="kpi"><small>وثائق هذا الشهر</small><b id="kpiPol">1,247</b></div>
+        <div class="kpi"><small>إيراد المنصة</small><b id="kpiRev">5,236 ر.س</b></div>
+        <div class="kpi"><small>نسبة الإضافة</small><b>18%</b></div>
+      </div>
+      <div class="card">
+        <h3>آخر الوثائق</h3>
+        <table class="tbl">
+          <thead><tr><th>رقم الوثيقة</th><th>الفعالية</th><th>الشركة</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+          <tbody id="polRows"></tbody>
+        </table>
+      </div>
+      <div class="cs-actions"><button class="btn btn-dark" data-go="5">التالي: الزائر مرض قبل الفعالية</button></div>
+    </div>
+  </section>
+
+  <!-- 5. الزائر يرفع المطالبة -->
+  <section class="screen shop" data-step="5">
+    <div class="shop-wrap narrow">
+      <div class="shop-bar"><span class="mw-logo">مَوسم</span><span class="shop-secure">حجوزاتي</span></div>
+      <div class="card claim">
+        <h2>تعذّر حضورك؟</h2>
+        <p class="muted">معرض التقنية 2026 · تذكرة محمية · <span id="claimPol"></span></p>
+        <h3>السبب</h3>
+        <div class="reasons">
+          <label class="rsn sel"><input type="radio" name="rsn" value="ill" checked><span>مرض أو إصابة</span></label>
+          <label class="rsn"><input type="radio" name="rsn" value="family"><span>ظرف عائلي طارئ</span></label>
+          <label class="rsn"><input type="radio" name="rsn" value="other"><span>غيّرت رأيي</span></label>
+        </div>
+        <p class="warn" id="notCovered" hidden>تغيير الرأي غير مشمول بالحماية.</p>
+        <h3>المستند</h3>
+        <button class="upload" id="uploadBtn"><span class="up-ic">＋</span><span id="upText">إرفاق تقرير طبي (نموذج)</span></button>
+        <button class="btn btn-pink btn-lg w100" id="submitClaim" disabled>أرسل المطالبة</button>
+        <div class="verify" id="verify" hidden>
+          <h3>كَنَف تتحقق من المطالبة</h3>
+          <ul id="vList">
+            <li>قراءة التقرير الطبي</li>
+            <li>مطابقة الاسم مع صاحب الحجز</li>
+            <li>مطابقة التاريخ مع موعد الفعالية</li>
+            <li>التأكد أن التذكرة لم تُستخدم</li>
+          </ul>
+          <div class="approved" id="approved" hidden>
+            <b>تم قبول المطالبة</b>
+            <span>سيُحوَّل لك 700 ر.س خلال ساعات.</span>
+            <button class="btn btn-dark" data-go="6">التالي: وش يشوف مدير المنصة؟</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. لوحة المنصة: التعويض وإعادة البيع -->
+  <section class="screen console" data-step="6">
+    <aside class="cs-side">
+      <div class="cs-brand"><img src="assets/logo-light.svg" alt="" width="64"><div><b>كَنَف</b><small>بوابة المنصات</small></div></div>
+      <div class="cs-org"><span class="org-av">م</span><div><b>مَوسم</b><small>منصة تذاكر وفعاليات</small></div></div>
+      <nav class="cs-nav">
+        <a>الربط والـ API</a><a>شركات التأمين</a><a>الوثائق</a><a class="on">المطالبات</a>
+      </nav>
+    </aside>
+    <div class="cs-main">
+      <div class="cs-head"><h2>المطالبات</h2><p>المطالبة تُدار كاملة من كَنَف وشركة التأمين، والمنصة تتابع فقط.</p></div>
+      <div class="card">
+        <div class="cl-head"><div><b id="clPol"></b><small>معرض التقنية 2026 · مرض أو إصابة</small></div><span class="pill ok">مقبولة</span></div>
+        <ol class="timeline" id="timeline">
+          <li class="done"><b>استلام المطالبة</b><small>رفع الزائر تقريرًا طبيًا</small></li>
+          <li class="done"><b>التحقق</b><small>مطابقة الحجز والتاريخ والتذكرة</small></li>
+          <li class="done"><b>القبول</b><small>قرار شركة التأمين</small></li>
+          <li id="tlPay"><b>صرف التعويض</b><small>700 ر.س للزائر</small></li>
+          <li id="tlResale"><b>إعادة التذكرة للبيع</b><small>تعود لصفحة الفعالية</small></li>
+        </ol>
+        <button class="btn btn-mint" id="resaleBtn">أعد التذكرة للبيع</button>
+      </div>
+      <div class="end" id="endCard" hidden>
+        <h3>هذا كَنَف</h3>
+        <p>المنصة تتكامل بسطر كود، وشركة التأمين تتحمّل الخطر، وكَنَف تدير الحماية من الدفع حتى التعويض، والتذكرة ترجع للبيع.</p>
+        <button class="btn btn-dark" id="restart">أعد التجربة</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ملاحظة خلف الكواليس -->
+<div class="bts" id="bts" hidden><b>خلف الكواليس</b><span id="btsText"></span></div>
+
+<script src="app.js"></script>
+</body>
+</html>
